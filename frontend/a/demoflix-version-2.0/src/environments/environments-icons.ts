@@ -9,3 +9,5 @@ export const iconError: string = "https://img.icons8.com/?size=100&id=12403&form
 export const iconSucess: string = "https://img.icons8.com/?size=100&id=11208&format=png&color=22d3ee";
 
 export const iconCodeVerificatin: string = "https://img.icons8.com/?size=100&id=93334&format=png&color=737373";
+
+export const iconClose: string = "https://img.icons8.com/?size=100&id=83149&format=png&color=FFFFFF";

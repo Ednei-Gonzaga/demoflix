@@ -9,6 +9,7 @@ import { FormControl, FormGroup, Validators, ɵInternalFormsSharedModule, Reacti
 import { DataFormLogin } from '../../models/forms.page.login.model.js';
 import { FloatingInformationService } from '../../../../../shared/components/floating.information.message.component/floating.information.service.js';
 import { LoginStateService } from '../../services/login.state.service.js';
+import { LoginService } from '../../../../../../core/auth/login/service/login.service.js';
 
 @Component({
   selector: 'app-card-login-component',
@@ -18,7 +19,9 @@ import { LoginStateService } from '../../services/login.state.service.js';
 })
 export class CardLoginComponent {
   @Input() dataFieldEmail: string = "";
-    protected loginStateService = inject(LoginStateService);
+  protected loginStateService = inject(LoginStateService);
+  private loginService = inject(LoginService);
+  private floatingInformationService = inject(FloatingInformationService);
   
 
   protected formLogin: FormGroup = new FormGroup({
@@ -51,6 +54,9 @@ export class CardLoginComponent {
   @Output() dataFormLogin = new EventEmitter<DataFormLogin>();
 
   private floatingMessageService = inject(FloatingInformationService);
+
+  
+  
 
 
   //Metodos

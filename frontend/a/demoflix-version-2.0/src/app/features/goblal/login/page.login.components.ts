@@ -16,10 +16,11 @@ import { LoginStateService  } from './services/login.state.service.js';
 import { CreateAccountStateService } from './services/create.account.state.service.js';
 import { RecoveryFormStateService } from './services/recovery.form.state.service.js';
 import { NewPasswordStateService } from './services/new.password.state.service.js';
+import { LogoComponent } from '../../../shared/components/logo.component/logo.component';
 
 @Component({
   selector: 'app-page-login-components',
-  imports: [CardLoginComponent, CardCreatedAccountComponent, CardRecoverEmailPasswordComponent, CardNewPasswordComponent, CardVerificationCodeComponent, FloatingInformationMessageComponent, NgClass, CardLoadingComponent],
+  imports: [CardLoginComponent, CardCreatedAccountComponent, CardRecoverEmailPasswordComponent, CardNewPasswordComponent, CardVerificationCodeComponent, FloatingInformationMessageComponent, NgClass, CardLoadingComponent, LogoComponent],
   standalone: true,
   templateUrl: './page.login.components.html',
   styleUrl: './page.login.components.css',
