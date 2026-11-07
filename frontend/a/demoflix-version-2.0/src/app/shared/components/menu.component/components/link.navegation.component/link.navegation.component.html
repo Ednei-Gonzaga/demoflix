@@ -1,0 +1,12 @@
+<div class="hidden sm:flex text-white/80 gap-4">
+    <a   href="#">Início</a>
+    <a class="style_links" href="#">Filmes</a>
+    <a class="style_links" href="#">Séries</a>
+    <a class="style_links" href="#">Favoritos</a>
+</div>
+
+<div class="flex sm:hidden text-white/80 gap-4 fixed bottom-0 bg-black left-0 w-full justify-around items-center p-2 h-18">
+    @for (data of dataFooterButton; track $index) {
+        <app-button-footer-custom-component [dataButton]="data" class="flex-1"></app-button-footer-custom-component>
+    }
+</div>
