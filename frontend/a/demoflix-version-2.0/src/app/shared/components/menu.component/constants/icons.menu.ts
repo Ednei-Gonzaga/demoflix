@@ -1,4 +1,4 @@
-export const iconSettings: string =  "https://img.icons8.com/?size=100&id=18642&format=png&color=D1D5DB";
+export const iconSettings: string =  "https://img.icons8.com/?size=100&id=120374&format=png&color=D1D5DB";
 
 export const iconSearch: string = "https://img.icons8.com/?size=100&id=132&format=png&color=D1D5DB";
 

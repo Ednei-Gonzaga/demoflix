@@ -1,11 +1,10 @@
-<div class="hidden sm:flex text-white/80 gap-4">
-    <a   href="#">Início</a>
-    <a class="style_links" href="#">Filmes</a>
-    <a class="style_links" href="#">Séries</a>
-    <a class="style_links" href="#">Favoritos</a>
+<div class="hidden lg:flex text-white/80 gap-4">
+    @for (data of dataTopButton; track $index) {
+        <app-button-top-custom-component [title]="data"></app-button-top-custom-component>
+    }    
 </div>
 
-<div class="flex sm:hidden text-white/80 gap-4 fixed bottom-0 bg-black left-0 w-full justify-around items-center p-2 h-18">
+<div class="flex lg:hidden text-white/80 gap-4 fixed bottom-0 left-0 w-full justify-around items-center p-2 h-18 border-t bg-taupe-900/50  border-taupe-800/50">
     @for (data of dataFooterButton; track $index) {
         <app-button-footer-custom-component [dataButton]="data" class="flex-1"></app-button-footer-custom-component>
     }

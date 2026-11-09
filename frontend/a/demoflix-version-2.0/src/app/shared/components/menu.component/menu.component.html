@@ -1,5 +1,5 @@
 <div>
-    <header class="flex  justify-around items-center bg-black h-16">
+    <header class="flex  justify-around items-center bg-taupe-900/50 h-16 border-b border-taupe-800/50">
         <div class="flex flex-1 ml-10 items-center gap-10">
             <app-logo-component></app-logo-component>
             <app-link-navegation-component></app-link-navegation-component>
@@ -8,23 +8,29 @@
         <div class="flex flex-1 justify-end mr-10 gap-5">
            <app-search-movie-component></app-search-movie-component>
             <button type="button" class="cursor-pointer hover:scale-110 active:scale-100 transition-all duration-75">
-                <img [src]="iconSettings" alt="" class="w-8">
+                <img [src]="iconSettings" alt="" class="w-7">
             </button>
         </div>
     </header>
 
-    <aside class="hidden">
-        <div>
-            <img [src]="iconUser" alt="">
-            <div>
-                <h2>EDNEI GONZAGA</h2>
-                <span>edneigonzaga#gmail.com</span>
+    <aside class="border border-slate-700/60 p-3 rounded-lg bg-zinc-950 absolute right-10 top-14 grid gap-4">
+        <div class="flex gap-2 border-b pb-2 border-slate-700/60">
+            <div class="bg-slate-700/40 p-2 rounded-2xl">
+                <img [src]="iconUser" alt="" class="h-8 w-8 ">
             </div>
+            <div class="flex flex-col  ">
+                <h2 class="capitalize text_zinc">ednei gonzaga</h2>
+                <span class="text-sm text-zinc-400/60">edneigonzaga#gmail.com</span>
+            </div>                     
         </div>
 
-        <div>
-            <button><img [src]="iconDelete" alt=""> <p>Deletar Conta</p></button>
-            <button><img [src]="iconGoOut" alt=""> <p>Sair</p></button>
+        <div class="grid gap-3">
+            @for (data of dataButtonMenuRigth; track $index) {
+                <app-button-rigth-custom-component [dataButton]="data"></app-button-rigth-custom-component>
+                @if ($index == 0) {
+                    <div class="border-b border-stone-600/60"></div>
+                }
+            }
         </div>
     </aside>
 </div>

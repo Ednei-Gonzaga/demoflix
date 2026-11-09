@@ -1,18 +1,19 @@
 import { Component } from '@angular/core';
 import { ButtonFooterCustomComponent } from './components/button.footer.custom.component/button.footer.custom.component';
+import { ButtonTopCustomComponent } from './components/button.top.custom.component/button.top.custom.component';
 
 @Component({
   selector: 'app-link-navegation-component',
-  imports: [ButtonFooterCustomComponent],
+  imports: [ButtonFooterCustomComponent, ButtonTopCustomComponent],
   templateUrl: './link.navegation.component.html',
   styleUrl: './link.navegation.component.css',
 })
 export class LinkNavegationComponent {
 
-  dataFooterButton = [
+  protected dataFooterButton = [
     {
       linkImage: "https://img.icons8.com/?size=100&id=4hcdNUVl3uuv&format=png&color=4D4D4D",
-      title: "Início",
+      title: "Início"
     },
       {
       linkImage: "https://img.icons8.com/?size=100&id=EYpsuynPA2Ra&format=png&color=4D4D4D",
@@ -27,5 +28,7 @@ export class LinkNavegationComponent {
       title: "Favoritos",
     }
   ]
+
+  protected dataTopButton = ["Início", "Filmes", "Séries", "Favoritos"]
 
 }
