@@ -1,7 +1,5 @@
     <div class="p-1 rounded-lg hidden md:flex items-center gap-2 pl-2 pr-2   focus-within:border-cyan-300/50 transition-all duration-75 bg-taupe-900/90 border-taupe-800/70 border-2">
-        <button type="button" class="cursor-pointer hover:scale-105 active:scale-100 transition-all duration-75">
-            <img [src]="iconSearch" alt="" class="w-7">
-        </button>
+        <app-button-only-one-icone-component [dataButton]="dataButtonOnlyIcon[0]"></app-button-only-one-icone-component>
         <input type="text" placeholder="Pesquise por filme ou serie" class="text-gray-300 outline-none">
     </div>
     
@@ -10,13 +8,10 @@
             <div class="flex items-center  absolute top-0 left-0 w-full bg-zinc-800 p-3 gap-2 h-16" animate.enter="animate__animated animate__fadeInDown" animate.leave="animate__animated animate__fadeOutUp">
                 <img src="/goblal/logoMenu.png" class="font-bold text-cyan-300 text-3xl w-10">
                 <input  type="text" placeholder="Pesquise por filme ou serie" class="text-gray-300 outline-none w-full">
-                <button (click)="alterDisplayFieldSearch()" type="button" class="cursor-pointer hover:scale-105 active:scale-100 transition-all duration-75">
-                    <img [src]="iconClose" alt="" class="w-6">
-                </button>
+                <app-button-only-one-icone-component [dataButton]="dataButtonOnlyIcon[1]" (clickButton)="alterDisplayFieldSearch()"></app-button-only-one-icone-component>
+
             </div>
         }@else {
-            <button (click)="alterDisplayFieldSearch()" type="button" class="cursor-pointer hover:scale-105 active:scale-100 transition-all duration-75">
-                <img [src]="iconSearch" alt="" class="w-7">
-            </button>
+        <app-button-only-one-icone-component [dataButton]="dataButtonOnlyIcon[0]" (clickButton)="alterDisplayFieldSearch()"></app-button-only-one-icone-component>
         }
     </div>

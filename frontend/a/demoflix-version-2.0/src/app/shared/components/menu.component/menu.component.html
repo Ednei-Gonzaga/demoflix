@@ -7,30 +7,34 @@
 
         <div class="flex flex-1 justify-end mr-10 gap-5">
            <app-search-movie-component></app-search-movie-component>
-            <button type="button" class="cursor-pointer hover:scale-110 active:scale-100 transition-all duration-75">
-                <img [src]="iconSettings" alt="" class="w-7">
-            </button>
+           @if (isHiddenCardSettingsUser()) {
+            <app-button-only-one-icone-component [dataButton]="dataButtonOnlyIcon[0]" (clickButton)="alterDisplayCardSettingsUser()"></app-button-only-one-icone-component>
+           }@else{
+            <app-button-only-one-icone-component [dataButton]="dataButtonOnlyIcon[1]" (clickButton)="alterDisplayCardSettingsUser()"></app-button-only-one-icone-component>
+           }
         </div>
     </header>
 
-    <aside class="border border-slate-700/60 p-3 rounded-lg bg-zinc-950 absolute right-10 top-14 grid gap-4">
-        <div class="flex gap-2 border-b pb-2 border-slate-700/60">
-            <div class="bg-slate-700/40 p-2 rounded-2xl">
-                <img [src]="iconUser" alt="" class="h-8 w-8 ">
+    @if (!isHiddenCardSettingsUser()) {
+        <aside class="border border-slate-700/60 p-3 rounded-lg bg-zinc-950 absolute right-10 top-14 grid gap-4">
+            <div class="flex gap-2 border-b pb-2 border-slate-700/60">
+                <div class="bg-slate-700/40 p-2 rounded-2xl">
+                    <img [src]="iconUser" alt="" class="h-8 w-8 ">
+                </div>
+                <div class="flex flex-col  ">
+                    <h2 class="capitalize text_zinc">ednei gonzaga</h2>
+                    <span class="text-sm text-zinc-400/60">edneigonzaga#gmail.com</span>
+                </div>                     
             </div>
-            <div class="flex flex-col  ">
-                <h2 class="capitalize text_zinc">ednei gonzaga</h2>
-                <span class="text-sm text-zinc-400/60">edneigonzaga#gmail.com</span>
-            </div>                     
-        </div>
 
-        <div class="grid gap-3">
-            @for (data of dataButtonMenuRigth; track $index) {
-                <app-button-rigth-custom-component [dataButton]="data"></app-button-rigth-custom-component>
-                @if ($index == 0) {
-                    <div class="border-b border-stone-600/60"></div>
+            <div class="grid gap-3">
+                @for (data of dataButtonMenuRigth; track $index) {
+                    <app-button-rigth-custom-component [dataButton]="data"></app-button-rigth-custom-component>
+                    @if ($index == 0) {
+                        <div class="border-b border-stone-600/60"></div>
+                    }
                 }
-            }
-        </div>
-    </aside>
+            </div>
+        </aside>
+    }
 </div>
