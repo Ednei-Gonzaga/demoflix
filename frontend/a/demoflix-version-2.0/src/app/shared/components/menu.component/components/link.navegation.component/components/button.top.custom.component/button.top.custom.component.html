@@ -1,1 +1,1 @@
-<button class="style_links cursor-pointer" type="button">{{title}}</button>
+<button class="style_links cursor-pointer" type="button" [ngClass]="dataButton.isSelected ? 'style_button_selected font-bold':''" (click)="emitIdButton()">{{dataButton.title}}</button>

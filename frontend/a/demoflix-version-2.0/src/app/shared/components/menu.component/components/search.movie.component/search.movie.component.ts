@@ -18,7 +18,7 @@ export class SearchMovieComponent {
     },
     {
       srcImg: iconClose,
-      widthImg: "w-7"
+      widthImg: "w-8"
     },
 
   ]

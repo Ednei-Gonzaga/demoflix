@@ -5,7 +5,7 @@
             <app-link-navegation-component></app-link-navegation-component>
         </div>
 
-        <div class="flex flex-1 justify-end mr-10 gap-5">
+        <div class="flex flex-1 justify-end items-center mr-10 gap-5">
            <app-search-movie-component></app-search-movie-component>
            @if (isHiddenCardSettingsUser()) {
             <app-button-only-one-icone-component [dataButton]="dataButtonOnlyIcon[0]" (clickButton)="alterDisplayCardSettingsUser()"></app-button-only-one-icone-component>
@@ -16,7 +16,8 @@
     </header>
 
     @if (!isHiddenCardSettingsUser()) {
-        <aside class="border border-slate-700/60 p-3 rounded-lg bg-zinc-950 absolute right-10 top-14 grid gap-4">
+        <aside animate.enter="animate__animated animate__zoomIn animate__faster" animate.leave="animate__animated animate__zoomOut animate__faster"
+         class="border border-slate-700/60 p-3 rounded-lg bg-zinc-950 absolute right-10 top-14 grid gap-4">
             <div class="flex gap-2 border-b pb-2 border-slate-700/60">
                 <div class="bg-slate-700/40 p-2 rounded-2xl">
                     <img [src]="iconUser" alt="" class="h-8 w-8 ">

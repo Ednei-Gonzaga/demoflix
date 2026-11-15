@@ -8,3 +8,9 @@
     color: #67E8F9;
     scale: calc(1.1);
 }
+
+.style_button_selected{
+    border-bottom: 1px solid #67E8F9;
+    color: #67E8F9;
+    scale: calc(1.1);
+}
