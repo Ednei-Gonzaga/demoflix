@@ -1,0 +1,48 @@
+<div animate.leave="animate__animated animate__zoomOut" class="p-5 flex justify-center items-center w-screen  h-full top-0 fixed bg-black/70">
+    @switch(cardSelected()) {
+        @case ("deleteAccount") {
+            <div class="grid gap-2 p-6 max-w-md w-full bg_color_card border border-cyan-300/50 rounded-2xl"
+                 animate.enter="animate__animated animate__fadeIn">
+                <div class="grid w-full justify-center text-center">
+                    <div class="flex w-full justify-center">
+                        <img class="w-20" src="https://img.icons8.com/?size=100&id=31337&format=png&color=EF4444" alt="">
+                    </div>
+
+                    <h1 class="text-white text-2xl">Excluir sua <b>CONTA?</b></h1>
+                    <p class="text-white/60">Essa ação é inrreversivel e você perderá:</p>
+                </div>
+
+                <div class="grid gap-0.5">
+                    @for (data of dataCoponentTextIcon; track $index) {
+                        <app-text-icon-component [dataComponent]="data"></app-text-icon-component>
+                    }
+                </div>
+                
+                <div class="w-full border-t border-gray-300/20 mt-2 mb-1"></div>
+
+                <form [formGroup]="formDelete" (ngSubmit)="deleteAccount()" class="w-full grid gap-5">
+                    <div class="w-full grid gap-0.5 text-gray-300/90">
+                        <label class="text-sm" for="">Digite a palavra <b class="text-cyan-300/80">"DELETAR"</b> abaixo:</label>
+                        <input formControlName="confirm" class="w-full bg_color_input flex items-center gap-2 rounded-md p-1  border-2 border-black/0  focus-within:border-cyan-400/60 transition-all duration-100 outline-none" type="text" placeholder="Digite a palavra para confirmação">
+                    </div>
+                    
+                    <div class="flex w-full gap-4 ">
+                        @for (data of dataButtons; track $index) {
+
+                            @if($index == 1){
+                                <app-button-only-text-component [isButtonDisable]="formDelete.invalid" class="flex-1" [dataButton]="data"></app-button-only-text-component>
+                            }@else {
+                                <app-button-only-text-component (emitClick)="emitClickButtonDelete.emit()" class="flex-1" [dataButton]="data"></app-button-only-text-component>
+                            }
+                        }
+                    </div>
+                </form>
+                
+            </div>
+        }
+       @case ("loading") {
+        <app-card-loading-component ></app-card-loading-component>
+       }
+    }
+    
+</div>

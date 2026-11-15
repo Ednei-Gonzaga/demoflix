@@ -30,7 +30,7 @@
 
             <div class="grid gap-3">
                 @for (data of dataButtonMenuRigth; track $index) {
-                    <app-button-rigth-custom-component [dataButton]="data"></app-button-rigth-custom-component>
+                    <app-button-rigth-custom-component [dataButton]="data" (clickButton)="alterDisplayCardDeleteAccount($event)"></app-button-rigth-custom-component>
                     @if ($index == 0) {
                         <div class="border-b border-stone-600/60"></div>
                     }
@@ -38,4 +38,8 @@
             </div>
         </aside>
     }
+
+   @if(!isHiddenCardDeleteAccount()){
+        <app-delete-account-dialog-component (emitClickButtonDelete)="alterDisplayCardDeleteAccount('delete')"></app-delete-account-dialog-component>
+   }
 </div>

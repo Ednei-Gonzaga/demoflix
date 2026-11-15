@@ -1,0 +1,7 @@
+.bg_color_card{
+    background-color: var(--color-default-card);
+}
+
+.bg_color_input{
+    background-color: var(--color-default-input);
+}

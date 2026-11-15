@@ -1,2 +1,7 @@
 @import 'animate.css';
 @import "tailwindcss";
+
+:root{
+    --color-default-card: rgb(25, 23, 23);
+    --color-default-input: rgb(60, 60, 60);
+}

@@ -1,4 +1,4 @@
-<button class="flex gap-2 items-center cursor-pointer hover:bg-slate-700/50 w-full p-2 rounded-lg hover:scale-105 active:scale-100 transition-all">
+<button (click)="emitClickButton()" class="flex gap-2 items-center cursor-pointer hover:bg-slate-700/50 w-full p-2 rounded-lg hover:scale-105 active:scale-100 transition-all">
     <img class="w-7" [src]="dataButton.urlIcon" alt=""> 
     <p class="text-zinc-400">{{dataButton.title}}</p>
 </button>

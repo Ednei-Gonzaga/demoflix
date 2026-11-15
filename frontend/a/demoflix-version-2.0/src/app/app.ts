@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { PageLoginComponents } from './features/goblal/login/page.login.components';
 import { FloatingInformationMessageComponent } from "./shared/components/floating.information.message.component/floating.information.message.component";
 import { HomePageComponent } from './features/authenticated/homePage/home.page.component';
+import { DeleteAccountDialogComponent } from './shared/components/menu.component/components/delete.account.dialog.component/delete.account.dialog.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, PageLoginComponents, FloatingInformationMessageComponent, HomePageComponent],
+  imports: [RouterOutlet, PageLoginComponents, FloatingInformationMessageComponent, HomePageComponent, DeleteAccountDialogComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
