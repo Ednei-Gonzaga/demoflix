@@ -5,6 +5,7 @@ import { CardLoadingComponent } from '../../../card.loading.component/card.loadi
 import { PageLoadingService } from '../../../card.loading.component/service/page.loading.service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FloatingInformationService } from '../../../floating.information.message.component/floating.information.service';
+import { MenuApiRequestService } from '../../services/menu.api.request.service';
 
 @Component({
   selector: 'app-delete-account-dialog-component',
@@ -15,6 +16,8 @@ import { FloatingInformationService } from '../../../floating.information.messag
 export class DeleteAccountDialogComponent {
   private pageLoadingService = inject(PageLoadingService);
   private floatingMessageService = inject(FloatingInformationService);
+  private menuApiRequestService = inject(MenuApiRequestService)
+  
 
   @Output() emitClickButtonDelete = new EventEmitter<void>;
 
@@ -64,7 +67,7 @@ export class DeleteAccountDialogComponent {
     clearTimeout(this.clearTimeout)
    
     this.cardSelected.set("loading")
-    this.pageLoadingService.updateMessage("Deletando Conta...", "Aguarde um momento, enquanro deletamos sua conta...");
+    this.pageLoadingService.updateMessage("Deletando Conta...", "Aguarde um momento, enquanto deletamos sua conta...");
     
     const textConfirmation = this.formDelete.value.confirm;
 
@@ -76,7 +79,22 @@ export class DeleteAccountDialogComponent {
       }, 2000)
 
     }else{
-        //Messagem confirmação, Arrumar no backend que ao pegar token ele sabe o user e deleta, enviar requizição
+       this.menuApiRequestService.deleteUserAccount().subscribe({
+        next: response => {
+          //Direciona para LOGIN
+          this.clearTimeout = setTimeout(() => {
+            this.floatingMessageService.updateDataMessage("Conta Deletada!", "Sua conta foi deletada com sucesso.", false);
+            this.pageLoadingService.updateMessage("Conta Deletada...", "Aguarde um momento, enquanto te direcionamos para pagina login...");
+          }, 2000)
+        },
+        error: error => {
+          this.clearTimeout = setTimeout(() => {
+            this.cardSelected.set("deleteAccount");
+            this.floatingMessageService.updateDataMessage("Conta não Deletada!", "Ocorreu um erro com servidor tente novamente mais tarde.", true);
+          }, 2000)
+        }
+       })
+
     }
   }
 

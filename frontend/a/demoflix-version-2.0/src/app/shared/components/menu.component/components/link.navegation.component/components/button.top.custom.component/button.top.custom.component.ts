@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgClass } from '../../../../../../../../../node_modules/@angular/common';
+import { NAVEGATION_OPTIONS_MENU } from '../../../../../../../../core/menu/constants/menu-links-constants';
 
 @Component({
   selector: 'app-button-top-custom-component',
@@ -8,12 +9,12 @@ import { NgClass } from '../../../../../../../../../node_modules/@angular/common
   styleUrl: './button.top.custom.component.css',
 })
 export class ButtonTopCustomComponent {
-@Output() identifierSelectedButton = new EventEmitter<string>;
+@Output() identifierSelectedButton = new EventEmitter<NAVEGATION_OPTIONS_MENU>();
 
- @Input() dataButton: {title: string, isSelected: boolean, id: string} = {
+ @Input() dataButton: {title: string, isSelected: boolean, id: NAVEGATION_OPTIONS_MENU} = {
     title: "",
     isSelected: false,
-    id: ""
+    id: NAVEGATION_OPTIONS_MENU.HOME
   }
 
   protected  emitIdButton(): void {

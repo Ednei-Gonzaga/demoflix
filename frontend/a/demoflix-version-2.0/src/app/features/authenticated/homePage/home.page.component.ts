@@ -1,27 +1,49 @@
-import { Component } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { MenuComponent } from '../../../shared/components/menu.component/menu.component';
-import { UpperCasePipe,CurrencyPipe, DatePipe , TitleCasePipe, DecimalPipe, SlicePipe} from '@angular/common';
+import { HomeContentService } from './services/home-content-service';
+import { HomeSectionsService } from './services/home-sections-service';
+import { NAVEGATION_OPTIONS_MENU } from '../../../../core/menu/constants/menu-links-constants';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-home-page-component',
-  imports: [MenuComponent, UpperCasePipe, CurrencyPipe, DatePipe, TitleCasePipe, DecimalPipe, SlicePipe],
+  imports: [MenuComponent],
   templateUrl: './home.page.component.html',
   styleUrl: './home.page.component.css',
 })
 export class HomePageComponent {
+  protected homeContentService = inject(HomeContentService);
+  sections = inject(HomeSectionsService);
 
-  filme = {
-    titulo: 'o senhor dos aneis: a sociedade do anel',
-    diretor: 'peter jackson',
-    dataLancamento: new Date(2001, 11, 19),
-    avaliacao: 8.87654,
-    popularidade: 0.9235,
-    orcamento: 93000000,
-    faturamento: 871000000,
-    duracao: 178,
-    generos: ['Aventura', 'Fantasia', 'Drama'],
-    sinopse: 'Um jovem hobbit recebe a missão de destruir um poderoso anel antes que ele caia nas mãos do senhor das trevas.',
-    ativo: true
-  };
+  homePageContent = toSignal(this.sections.homePageContent, {initialValue: {populares: [], movies: [], series: []}})
 
+  constructor(){
+    effect(() => {
+      console.log(this.homePageContent())
+    })
+  }
+  
+  fetchMediaSectionsFromHomePage(optionSelected: NAVEGATION_OPTIONS_MENU){
+    this.homeContentService.optionMenuSelected.set(optionSelected)
+    
+    switch(optionSelected){
+      case NAVEGATION_OPTIONS_MENU.HOME:
+
+        this.sections.navigationSubject.next(NAVEGATION_OPTIONS_MENU.HOME);
+        break;
+
+      case NAVEGATION_OPTIONS_MENU.MOVIE:
+        
+        this.sections.navigationSubject.next(NAVEGATION_OPTIONS_MENU.MOVIE);
+        break;
+
+      case NAVEGATION_OPTIONS_MENU.TV:
+
+         this.sections.navigationSubject.next(NAVEGATION_OPTIONS_MENU.TV);
+        break;
+
+    }
+
+
+  }
 }

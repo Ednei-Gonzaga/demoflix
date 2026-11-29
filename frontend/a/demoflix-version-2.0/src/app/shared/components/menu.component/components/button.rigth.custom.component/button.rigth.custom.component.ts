@@ -13,9 +13,9 @@ export class ButtonRigthCustomComponent {
     id: ""
   }
   
-  @Output() clickButton = new EventEmitter<string>();
+  @Output() clickButton = new EventEmitter<void>();
 
   protected emitClickButton(): void {
-    this.clickButton.emit(this.dataButton.id);
+    this.clickButton.emit();
   }
 }

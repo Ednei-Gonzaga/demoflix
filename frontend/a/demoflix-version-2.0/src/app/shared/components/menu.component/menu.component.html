@@ -2,7 +2,7 @@
     <header class="flex  justify-around items-center bg-taupe-900/50 h-16 border-b border-taupe-800/50">
         <div class="flex flex-1 ml-10 items-center gap-10">
             <app-logo-component></app-logo-component>
-            <app-link-navegation-component></app-link-navegation-component>
+            <app-link-navegation-component (identifierSelectedButton)="linkMenuSelected.emit($event)"></app-link-navegation-component>
         </div>
 
         <div class="flex flex-1 justify-end items-center mr-10 gap-5">
@@ -23,23 +23,23 @@
                     <img [src]="iconUser" alt="" class="h-8 w-8 ">
                 </div>
                 <div class="flex flex-col  ">
-                    <h2 class="capitalize text_zinc">ednei gonzaga</h2>
-                    <span class="text-sm text-zinc-400/60">edneigonzaga#gmail.com</span>
+                    <h2 class="font-semibold text_zinc">{{dataUserProfileMenuSettings().nome | uppercase}}</h2>
+                    <span class="text-sm text-zinc-400/60">{{dataUserProfileMenuSettings().email}}</span>
                 </div>                     
             </div>
 
             <div class="grid gap-3">
-                @for (data of dataButtonMenuRigth; track $index) {
-                    <app-button-rigth-custom-component [dataButton]="data" (clickButton)="alterDisplayCardDeleteAccount($event)"></app-button-rigth-custom-component>
-                    @if ($index == 0) {
-                        <div class="border-b border-stone-600/60"></div>
-                    }
-                }
+                <app-button-rigth-custom-component [dataButton]="dataButtonMenuRigth[0]" (clickButton)="alterDisplayCardDeleteAccount()"></app-button-rigth-custom-component>
+                
+                <div class="border-b border-stone-600/60"></div>
+                
+                <app-button-rigth-custom-component [dataButton]="dataButtonMenuRigth[1]" (clickButton)="outAccountLogged()"></app-button-rigth-custom-component>
+
             </div>
         </aside>
     }
 
    @if(!isHiddenCardDeleteAccount()){
-        <app-delete-account-dialog-component (emitClickButtonDelete)="alterDisplayCardDeleteAccount('delete')"></app-delete-account-dialog-component>
+        <app-delete-account-dialog-component (emitClickButtonDelete)="alterDisplayCardDeleteAccount()"></app-delete-account-dialog-component>
    }
 </div>
