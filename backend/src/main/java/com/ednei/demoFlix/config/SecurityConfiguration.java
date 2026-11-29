@@ -37,8 +37,8 @@ public class SecurityConfiguration {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .cors(cors -> cors.configure(http))
                 .authorizeHttpRequests(req -> {
-                    req.requestMatchers("usuario/login").permitAll();
-                    req.requestMatchers("usuario/cadastro", "/uptimerobot/bot/monitoramento").permitAll();
+                    req.requestMatchers("/usuario/login").permitAll();
+                    req.requestMatchers("/usuario/cadastro", "/uptimerobot/bot/monitoramento").permitAll();
                     req.requestMatchers("/usuario/codigo-verificacao", "/usuario/senha-update").permitAll();
                     req.anyRequest().authenticated();
                 })

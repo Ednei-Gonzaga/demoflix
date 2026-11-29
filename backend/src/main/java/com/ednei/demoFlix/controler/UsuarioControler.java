@@ -2,6 +2,7 @@ package com.ednei.demoFlix.controler;
 
 import com.ednei.demoFlix.DTO.DeleteUsuarioDTO;
 import com.ednei.demoFlix.DTO.UsuarioDTO;
+import com.ednei.demoFlix.DTO.UsuarioPerfilDTO;
 import com.ednei.demoFlix.DTO.UsuarioSenhaUpdateRequest;
 import com.ednei.demoFlix.model.Usuario;
 import com.ednei.demoFlix.service.UsuarioService;
@@ -10,6 +11,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,9 +39,9 @@ public class UsuarioControler {
 
     @DeleteMapping("/delete")
     @Transactional
-    public ResponseEntity deletarUsuario(@RequestBody @Valid DeleteUsuarioDTO usuario) {
+    public ResponseEntity deletarUsuario(@AuthenticationPrincipal Usuario user) {
 
-            service.deletarUsuario(usuario.id());
+            service.deletarUsuario(user);
             return ResponseEntity.status(HttpStatus.NO_CONTENT).body(Map.of("situacao", true, "mensagem", "Deletado com sucesso!"));
     }
 
@@ -47,5 +49,10 @@ public class UsuarioControler {
     public ResponseEntity atualizarSenha(@RequestBody @Valid UsuarioSenhaUpdateRequest usuarioUpdateSenha) {
         service.atualizarSenha(usuarioUpdateSenha);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/resumo-perfil")
+    public ResponseEntity<UsuarioPerfilDTO> resumoUsuario(@AuthenticationPrincipal Usuario usuario){
+        return ResponseEntity.ok(service.converterParaUsuarioDto(usuario));
     }
 }

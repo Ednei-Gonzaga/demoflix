@@ -33,7 +33,7 @@ public class ApiControler {
     public  ResponseEntity<?> buscarFilmeSerie(@PathVariable String tipo, @PathVariable String genero , @PathVariable Integer pagina) {
         try{
             String result = service.buscarFilmesSeries(tipo, genero, pagina);
-            System.out.println(result+ "ola");
+
             return ResponseEntity.status(HttpStatus.OK).body(result);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("ok", false));

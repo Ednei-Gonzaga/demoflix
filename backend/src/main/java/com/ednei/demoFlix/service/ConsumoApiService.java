@@ -46,7 +46,7 @@ public class ConsumoApiService {
         String url;
         try{
             {
-                url = "https://api.themoviedb.org/3/discover/"+ tipo  +"?api_key=" + apiKey + "&language=pt-BR&with_genres=" +  genero + "&page=" + pagina;
+                url = "https://api.themoviedb.org/3/discover/"+ tipo  +"?api_key=" + apiKey + "&language=pt-BR&with_genres=" +  genero + "&page=" + pagina  ;
                 return buscarDadosTmdb(url);
             }
         }catch (Exception e){

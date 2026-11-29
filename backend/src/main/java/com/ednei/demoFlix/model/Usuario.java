@@ -39,7 +39,7 @@ public class Usuario implements UserDetails {
 
 
     public Usuario(UsuarioDTO usuario) {
-        this.email = usuario.email();
+        this.email = usuario.email().toLowerCase();
         this.nome = usuario.nome();
         this.senha = usuario.senha();
     }

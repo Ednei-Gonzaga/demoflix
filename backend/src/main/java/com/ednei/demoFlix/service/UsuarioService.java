@@ -1,6 +1,7 @@
 package com.ednei.demoFlix.service;
 
 import com.ednei.demoFlix.DTO.DetalheUsuarioDTO;
+import com.ednei.demoFlix.DTO.UsuarioPerfilDTO;
 import com.ednei.demoFlix.DTO.UsuarioSenhaUpdateRequest;
 import com.ednei.demoFlix.enums.StatusCodigoVerificacao;
 import com.ednei.demoFlix.infra.exception.AcessoNegadoException;
@@ -47,14 +48,9 @@ public class UsuarioService {
         }
     }
 
-    public void deletarUsuario(Long id) {
-        var usuario = repository.findById(id);
-
-        if (usuario.isPresent()) {
-            repository.deleteById(id);
-        } else {
-            throw new RecursoNaoEncontradoException("Usuario não encontrado!");
-        }
+    public void deletarUsuario(Usuario user) {
+        System.out.println(user.getNome());
+        repository.delete(user);
     }
 
     public Usuario buscarPorId(Long id) {
@@ -89,6 +85,10 @@ public class UsuarioService {
         repository.save(usuario.get());
 
         javaEmailService.sendEmail(usuarioDto.email(), "Alteração de Senha", "Sua senha foi alterada, como você pediu. Você já pode acessar o TechFix com as novas informações de LOGIN.");
+    }
+
+    public UsuarioPerfilDTO converterParaUsuarioDto(Usuario user){
+        return new UsuarioPerfilDTO(user);
     }
 
     //Metodos privados
