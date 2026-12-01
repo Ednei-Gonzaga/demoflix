@@ -27,7 +27,8 @@ export interface TMDBMediaResume{
   releaseDate: string | null,
   mainGenre: string | number | null,
   voteAverange: number | null,
-  imgBackgroundLink: string | null,
+  imgBackdropPath: string | null
+  imgPosterPath: string | null,
   typeMedia: string,
   overview: string | null
 }

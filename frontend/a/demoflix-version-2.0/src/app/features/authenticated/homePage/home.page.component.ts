@@ -4,10 +4,11 @@ import { HomeContentService } from './services/home-content-service';
 import { HomeSectionsService } from './services/home-sections-service';
 import { NAVEGATION_OPTIONS_MENU } from '../../../../core/menu/constants/menu-links-constants';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { CarouselPopularesComponent } from './components/carousel-populares-component/carousel-populares-component';
 
 @Component({
   selector: 'app-home-page-component',
-  imports: [MenuComponent],
+  imports: [MenuComponent, CarouselPopularesComponent],
   templateUrl: './home.page.component.html',
   styleUrl: './home.page.component.css',
 })

@@ -9,17 +9,17 @@ import { TMDBSerieDetails, TMDBSeries } from "../../../../../core/tmdb/models/re
 @Injectable({
     providedIn: 'root'
 })
-export class HomeContentService{
+export class HomeContentService {
     private tmdbRequestApiService = inject(TMDBRequestApiService);
 
-    optionMenuSelected = signal<'home'| 'movie' | 'tv' | 'favorite'>('home');                 
-    
-    getPopulares(typeList: 'tv' | 'movie' | null = null): Observable<TMDBMediaResume[]>{
-        switch(typeList){
+    optionMenuSelected = signal<'home' | 'movie' | 'tv' | 'favorite'>('home');
+
+    getPopulares(typeList: 'tv' | 'movie' | null = null): Observable<TMDBMediaResume[]> {
+        switch (typeList) {
             case 'movie':
                 return this.getPopularMovie().pipe(
                     map(movies => {
-                        return movies.slice(0,15)
+                        return movies.slice(0, 15)
                     })
                 )
 
@@ -27,7 +27,7 @@ export class HomeContentService{
             case 'tv':
                 return this.getPopularMovie().pipe(
                     map(series => {
-                        return series.slice(0,15)
+                        return series.slice(0, 15)
                     })
                 )
 
@@ -38,29 +38,29 @@ export class HomeContentService{
                     series: this.getPopularSerie()
                 }).pipe(
                     map(data => {
-                    return [
-                        ...data.movies.slice(0,10),
-                        ...data.series.slice(0,10)
-                ]
-            })
-        )
+                        return [
+                            ...data.movies.slice(0, 10),
+                            ...data.series.slice(0, 10)
+                        ]
+                    })
+                )
 
         }
 
-        
+
     }
 
 
-    getAllForSpecificGenreToMovie(genre: number, page: number): Observable<TMDBPageable<TMDBMediaResume>>{
+    getAllForSpecificGenreToMovie(genre: number, page: number): Observable<TMDBPageable<TMDBMediaResume>> {
         return this.tmdbRequestApiService.getAllForSpecificGenreToMovie(genre, page).pipe(
-            exhaustMap(pageable => {
-                
-                
+            switchMap(pageable => {
+
+
                 const movieResume = pageable.results.map(movie => {
                     return this.convertMovieInResume(movie);
                 })
 
-                
+
                 return forkJoin(movieResume).pipe(
                     map(movie => {
                         return {
@@ -76,12 +76,11 @@ export class HomeContentService{
         );
     }
 
-    
-    getAllForSpecificGenreToSerie(genre: number, page: number): Observable<TMDBPageable<TMDBMediaResume>>{
-        console.log("Metodo inicado aqui")
+
+    getAllForSpecificGenreToSerie(genre: number, page: number): Observable<TMDBPageable<TMDBMediaResume>> {
         return this.tmdbRequestApiService.getAllForSpecificGenreToSerie(genre, page).pipe(
-            
-            exhaustMap(pageable => {
+
+            switchMap(pageable => {
 
                 const serieResume = pageable.results.map(serie => {
                     return this.convertSerieInResume(serie);
@@ -121,30 +120,31 @@ export class HomeContentService{
 
 
     //Metodos privados
-    private getPopularMovie(): Observable<TMDBMediaResume[]>{
-         return this.tmdbRequestApiService.getPopularMovies().pipe(
-            exhaustMap(popularMovies => {
-                
+    private getPopularMovie(): Observable<TMDBMediaResume[]> {
+        return this.tmdbRequestApiService.getPopularMovies().pipe(
+            switchMap(popularMovies => {
+
                 const movieResume = popularMovies.results.map(movie => {
                     return this.convertMovieInResume(movie);
                 })
+
 
                 return forkJoin(movieResume)
             })
         );
     }
 
-    private getPopularSerie(): Observable<TMDBMediaResume[]>{
+    private getPopularSerie(): Observable<TMDBMediaResume[]> {
         return this.tmdbRequestApiService.getPopularSeries().pipe(
-            exhaustMap(series => {
-                
+            switchMap(series => {
+
                 const serieResume = series.results.map(serie => {
                     return this.convertSerieInResume(serie);
                 });
 
 
                 return forkJoin(serieResume);
-            
+
             })
         )
     }
@@ -157,33 +157,35 @@ export class HomeContentService{
 
 
 
-    private convertMovieInResume(movie: TMDBMovie): Observable<TMDBMediaResume>{
+    private convertMovieInResume(movie: TMDBMovie): Observable<TMDBMediaResume> {
         return of({
-                    id: movie.id , 
-                    title: movie.title,
-                    releaseDate: movie.release_date,
-                    mainGenre: movie.genre_ids[0],
-                    voteAverange: movie.vote_average,
-                    imgBackgroundLink: movie.poster_path,
-                    typeMedia: 'Filme',
-                    overview: movie.overview
-               } )
+            id: movie.id,
+            title: movie.title,
+            releaseDate: movie.release_date,
+            mainGenre: movie.genre_ids[0],
+            voteAverange: movie.vote_average,
+            imgBackdropPath: movie.backdrop_path,
+            imgPosterPath: movie.poster_path,
+            typeMedia: 'Filme',
+            overview: movie.overview
+        })
     }
 
 
 
-    private convertSerieInResume(serie: TMDBSeries): Observable<TMDBMediaResume>{
+    private convertSerieInResume(serie: TMDBSeries): Observable<TMDBMediaResume> {
         return of({
-                    id: serie.id , 
-                    title: serie.name,
-                    releaseDate: serie.first_air_date,
-                    mainGenre: serie.genre_ids[0],
-                    voteAverange: serie.vote_average,
-                    imgBackgroundLink: serie.poster_path,
-                    typeMedia: 'Filme',
-                    overview: serie.overview
-               })
+            id: serie.id,
+            title: serie.name,
+            releaseDate: serie.first_air_date,
+            mainGenre: serie.genre_ids[0],
+            voteAverange: serie.vote_average,
+             imgBackdropPath: serie.backdrop_path,
+            imgPosterPath: serie.poster_path,
+            typeMedia: 'Filme',
+            overview: serie.overview
+        })
     }
 
 
-    }
+}

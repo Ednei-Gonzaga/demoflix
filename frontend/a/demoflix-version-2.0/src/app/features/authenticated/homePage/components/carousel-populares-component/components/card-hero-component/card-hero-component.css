@@ -1,0 +1,12 @@
+.background_img{
+    max-width: 1500px;
+    background-image: url("https://image.tmdb.org/t/p/w1280/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.background_color{
+    max-width: 1500px;
+    background: linear-gradient(to right, #000000, #00000049);
+}

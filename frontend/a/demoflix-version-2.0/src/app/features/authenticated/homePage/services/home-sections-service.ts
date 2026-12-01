@@ -12,36 +12,27 @@ import { NAVEGATION_OPTIONS_MENU } from "../../../../../core/menu/constants/menu
 export class HomeSectionsService{
     private homeContentService = inject(HomeContentService);
 
-    homePageContent = signal<HomePageContent>({
-        populares: [],
-        movies: [{genre: '', content:[]}],
-        series:[{genre: '', content:[]}]
-    });
-
-
-
-
-
-
-
 
     navigationSubject = new Subject<NAVEGATION_OPTIONS_MENU>();
 
 
 
-    home = this.navigationSubject.pipe(
+    homePageContent = this.navigationSubject.pipe(
         switchMap(option => {
             
             switch(option){
 
                 case NAVEGATION_OPTIONS_MENU.HOME:
+
                 return this.findLinkHome();
 
                 case NAVEGATION_OPTIONS_MENU.MOVIE:
                 return this.findLinkMovie();
 
                 default:
+                console.log('TV')
                 return this.findLinkSerie();
+
         
             }
 

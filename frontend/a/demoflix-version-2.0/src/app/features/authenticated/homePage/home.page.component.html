@@ -1,5 +1,6 @@
 <div class="w-full min-h-screen bg-black">
     <header>
-        <app-menu-component (linkMenuSelected)="fetchMediaSectionsFromHomePage($event)"></app-menu-component>
+        <app-menu-component (linkMenuSelected)="fetchMediaSectionsFromHomePage($event)" class="z-90"></app-menu-component>
+        <app-carousel-populares-component></app-carousel-populares-component>
     </header>
 </div>
