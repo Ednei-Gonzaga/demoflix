@@ -63,7 +63,7 @@ export class LinkNavegationComponent {
     {
       title: "Favoritos",
       isSelected: false,
-      id: NAVEGATION_OPTIONS_MENU.TV
+      id: NAVEGATION_OPTIONS_MENU.FAVORITE
     }
   ])
 
