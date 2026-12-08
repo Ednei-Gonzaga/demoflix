@@ -1,0 +1,61 @@
+import { MOVIE_GENRES, TV_GENRES } from "../../../../../core/tmdb/constants/tmdb-genres-contants";
+
+export enum MEDIA_FILTER {
+  TODOS,
+  ACAO,
+  ANIMACAO,
+  COMEDIA,
+  CRIME,
+  DRAMA,
+  FAMILIA,
+  INFANTIL,
+  MISTERIO,
+  FANTASIA,
+  FICCAO_CIENTIFICA,
+  DOCUMENTARIO,
+}
+
+export const LINK_ICON_FILTER: Record<MEDIA_FILTER, string> = {
+  [MEDIA_FILTER.TODOS]: 'https://img.icons8.com/?size=100&id=jLGlCGQS1SFr&format=png&color=',
+  [MEDIA_FILTER.ACAO]: 'https://img.icons8.com/?size=100&id=14944&format=png&color=',
+  [MEDIA_FILTER.ANIMACAO] : 'https://img.icons8.com/?size=100&id=14979&format=png&color=',
+  [MEDIA_FILTER.COMEDIA] : 'https://img.icons8.com/?size=100&id=14956&format=png&color=',
+  [MEDIA_FILTER.CRIME] : 'https://img.icons8.com/?size=100&id=14948&format=png&color=',
+  [MEDIA_FILTER.DRAMA] : 'https://img.icons8.com/?size=100&id=14951&format=png&color=',
+  [MEDIA_FILTER.FAMILIA] : 'https://img.icons8.com/?size=100&id=86211&format=png&color=',
+  [MEDIA_FILTER.INFANTIL] : 'https://img.icons8.com/?size=100&id=42718&format=png&color=',
+  [MEDIA_FILTER.MISTERIO] : 'https://img.icons8.com/?size=100&id=4ySrkDT9nSIs&format=png&color=',
+  [MEDIA_FILTER.FANTASIA] : 'https://img.icons8.com/?size=100&id=14962&format=png&color=',
+  [MEDIA_FILTER.FICCAO_CIENTIFICA] : 'https://img.icons8.com/?size=100&id=14960&format=png&color=',
+  [MEDIA_FILTER.DOCUMENTARIO] : 'https://img.icons8.com/?size=100&id=14955&format=png&color=',
+}
+
+export const MOVIE_GENRES_FILTER: Record<MEDIA_FILTER, number> = {
+  [MEDIA_FILTER.TODOS]: 0,
+  [MEDIA_FILTER.ACAO]: MOVIE_GENRES.ACAO,
+  [MEDIA_FILTER.ANIMACAO]: MOVIE_GENRES.ANIMACAO,
+  [MEDIA_FILTER.COMEDIA]: MOVIE_GENRES.COMEDIA,
+  [MEDIA_FILTER.CRIME]: MOVIE_GENRES.CRIME,
+  [MEDIA_FILTER.DRAMA]: MOVIE_GENRES.DRAMA,
+  [MEDIA_FILTER.FAMILIA]: MOVIE_GENRES.FAMILIA,
+  [MEDIA_FILTER.INFANTIL]:  MOVIE_GENRES.ANIMACAO,
+  [MEDIA_FILTER.MISTERIO]: MOVIE_GENRES.MISTERIO,
+  [MEDIA_FILTER.FANTASIA]: MOVIE_GENRES.FANTASIA,
+  [MEDIA_FILTER.FICCAO_CIENTIFICA]: MOVIE_GENRES.FICCAO_CIENTIFICA,
+  [MEDIA_FILTER.DOCUMENTARIO]: MOVIE_GENRES.DOCUMENTARIO,
+};
+
+export const TV_GENRES_FILTER: Record<MEDIA_FILTER, number> = {
+  [MEDIA_FILTER.TODOS]: 0,
+  [MEDIA_FILTER.ACAO]: TV_GENRES.ACAO,
+  [MEDIA_FILTER.ANIMACAO]: TV_GENRES.ANIMACAO,
+  [MEDIA_FILTER.COMEDIA]: TV_GENRES.COMEDIA,
+  [MEDIA_FILTER.CRIME]: TV_GENRES.CRIME,
+  [MEDIA_FILTER.DRAMA]: TV_GENRES.DRAMA,
+  [MEDIA_FILTER.FAMILIA]: TV_GENRES.FAMILIA,
+  [MEDIA_FILTER.INFANTIL]: TV_GENRES.INFANTIL,
+  [MEDIA_FILTER.MISTERIO]: TV_GENRES.MISTERIO,
+  [MEDIA_FILTER.FANTASIA]: TV_GENRES.FANTASIA,
+  [MEDIA_FILTER.FICCAO_CIENTIFICA]: TV_GENRES.FICCAO_CIENTIFICA,
+  [MEDIA_FILTER.DOCUMENTARIO]: TV_GENRES.DOCUMENTARIO,
+};

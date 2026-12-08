@@ -1,0 +1,7 @@
+<swiper-container class="h-14 w-screen flex pl-5 pr-5" slides-per-view="auto" space-between="15" navigation="true" >
+    @for (item of dataCarouselFilterButton(); track $index) {
+        <swiper-slide class="w-auto flex items-center">
+            <app-button-filter-costum-component [dataInput]="item" (tmdbGenre)="emitTmdbGenre($event)"></app-button-filter-costum-component>
+        </swiper-slide>
+    }
+</swiper-container>

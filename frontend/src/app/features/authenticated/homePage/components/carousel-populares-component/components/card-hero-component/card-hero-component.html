@@ -1,0 +1,24 @@
+<div class="h-100 bg-amber-100 w-full  background_img flex animation.enter" [style.backgroundImage]="`url('${dataCard.imgBackdropPath}')`" [ngClass]="dataCard.isHidden ? 'hidden' : ''">
+    <div class="w-full h-100 background_color absolute"></div>
+
+    <div class="z-2 flex flex-col justify-end pl-10 pr-10 pb-10">
+        <div class="text-white flex flex-col pb-8 gap-4">
+            <div class="gap-2 flex">
+                <span class="text-white uppercase border rounded-lg p-1 pl-2 pr-2 text-xs">{{dataCard.mainGenre}}</span>
+                <span class="text-white uppercase border rounded-lg p-1 pl-2 pr-2 text-xs">{{dataCard.typeMedia}}</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl uppercase font-bold max-w-2xl">{{dataCard.title}}</h1>
+            <p class="text-zinc-300/90 max-w-xl hidden sm:block">
+                Uma seleção de filmes e séries mais populares do momento, descubra novas histórias e encontre seu próximo
+                favorito para assistir.
+            </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 sm:gap-5 max-w-md ">
+            @for (data of dataButton; track $index) {
+                <app-button-icon-text-component class="flex-1" [dataButton]="data"></app-button-icon-text-component>
+            }
+        </div>
+    </div>
+</div>

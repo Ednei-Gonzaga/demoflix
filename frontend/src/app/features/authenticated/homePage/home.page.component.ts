@@ -1,0 +1,59 @@
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { MenuComponent } from '../../../shared/components/menu.component/menu.component';
+import { HomeContentService } from './services/home-content-service';
+import { HomeSectionsService } from './services/home-sections-service';
+import { NAVEGATION_OPTIONS_MENU } from '../../../../core/menu/constants/menu-links-constants';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { CarouselPopularesComponent } from './components/carousel-populares-component/carousel-populares-component';
+import { CardLoadingComponent } from '../../../shared/components/card.loading.component/card.loading.component';
+import { tap } from 'rxjs';
+import { PageLoadingService } from '../../../shared/components/card.loading.component/service/page.loading.service';
+import { CarouselFilterOptionsComponent } from './components/carousel-filter-options-component/carousel-filter-options-component';
+import { MEDIA_FILTER } from './constants/carousel-filter-options';
+
+@Component({
+  selector: 'app-home-page-component',
+  imports: [MenuComponent, CarouselPopularesComponent, CardLoadingComponent, CarouselFilterOptionsComponent],
+  templateUrl: './home.page.component.html',
+  styleUrl: './home.page.component.css',
+})
+export class HomePageComponent {
+  protected homeContentService = inject(HomeContentService);
+  private pageLoadingService = inject(PageLoadingService);
+  protected sectionsService = inject(HomeSectionsService);
+  protected resetCardFilter = signal<boolean>(false);
+  private timeOutCardFilter: any = "";
+
+  fetchMediaSectionsFromHomePage(optionSelected: NAVEGATION_OPTIONS_MENU){
+    this.resetCarouselFilter();
+
+    this.homeContentService.optionMenuSelected.set(optionSelected)
+    this.sectionsService.hasReceivedContent.set(false);
+
+    this.sectionsService.linkNavegationSelected.set(optionSelected);
+    this.sectionsService.navegationSubject.next('linkNavegation');
+  }
+
+  filterMediaOnHomePage(filterSelected: MEDIA_FILTER){
+    this.sectionsService.filterSelected.set(filterSelected);
+    this.sectionsService.hasReceivedContent.set(false);
+
+    this.sectionsService.navegationSubject.next('filter')
+  }
+
+
+  private resetCarouselFilter(){
+    clearTimeout(this.timeOutCardFilter);
+    this.resetCardFilter.set(true);
+    
+    this.timeOutCardFilter = setTimeout(() => {
+      this.resetCardFilter.set(false);
+    }, 10)
+
+
+
+  }
+
+  constructor(){
+    this.pageLoadingService.updateMessage('Buscando Catálogo...','Aguarde enquanto buscamos catálogo...');}
+}

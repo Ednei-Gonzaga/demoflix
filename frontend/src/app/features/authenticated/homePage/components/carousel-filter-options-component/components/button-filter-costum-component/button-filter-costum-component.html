@@ -1,0 +1,7 @@
+<button type="button" class="flex justify-center items-center capitalize gap-1 border-2 p-2 rounded-2xl cursor-pointer hover:scale-105 active:scale-100 transition-all duration-75"
+[style.backgroundColor]="dataInput.isSelected ?  '#67e8f927':'#1d1d1d'"
+(click)="emitTmdbGenre()"
+[ngClass]="dataInput.isSelected ? 'border-cyan-300 text-cyan-300':'border-gray-400/40 text-gray-300/90'">
+    <img [src]="dataInput.isSelected ? dataInput.iconLink + colorButtonSelected : dataInput.iconLink + colorButtonDefault" alt="" class="w-6">
+    {{dataInput.title}}
+</button>

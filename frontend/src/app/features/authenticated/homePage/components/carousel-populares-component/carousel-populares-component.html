@@ -1,0 +1,23 @@
+<div class="flex w-full relative" (mousemove)="isArrowHidden.set(false)" (mouseleave)="isArrowHidden.set(true)"
+(pointerdown)="teste($event)" (pointerup)="teste2($event)">
+    
+    @if(!isArrowHidden()){
+    <app-arrow-button-component class="z-3 absolute left-2 self-center" (emitDirectionButton)="alterDisplayCardHero($event)"
+    animate.enter="animate__animated  animate__fadeInLeft" animate.leave="animate__animated animate__fadeOutLeft"></app-arrow-button-component>
+    }
+    
+    <div class="w-full">
+        @for (data of dataCompletedCarousel(); track $index) {
+            @if(!data.isHidden){
+                <app-card-hero-component [dataCard]="data"></app-card-hero-component>
+            }
+        }
+    </div>
+
+    @if (!isArrowHidden()) {
+        <app-arrow-button-component arrowDirection="right" class="z-3 absolute right-10 self-center" (emitDirectionButton)="alterDisplayCardHero($event)"
+    animate.enter="animate__animated  animate__fadeInRight" animate.leave="animate__animated animate__fadeOutRight"></app-arrow-button-component>
+
+    }
+    
+</div>

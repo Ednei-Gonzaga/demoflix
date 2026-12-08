@@ -1,0 +1,24 @@
+<div class="w-full min-h-screen bg-black">
+    <header>
+        <app-menu-component (linkMenuSelected)="fetchMediaSectionsFromHomePage($event)" class="z-90"></app-menu-component>
+    </header>
+
+    <main class="overflow-hidden ">
+        <div>
+            @if(!sectionsService.hasReceivedContent()){
+                <div class="p-5  h-100">
+                    <app-card-loading-component></app-card-loading-component>
+                </div>
+            }@else {
+                <app-carousel-populares-component [dataCarouel]="sectionsService.homePageContent().populares" ></app-carousel-populares-component>
+            }
+            
+        </div>
+
+        <div class="pt-5">
+            @if (!resetCardFilter()) {
+                <app-carousel-filter-options-component (tmdbGenre)="filterMediaOnHomePage($event)"></app-carousel-filter-options-component>
+            }
+        </div>
+    </main>
+</div>

@@ -1,0 +1,27 @@
+.background_img{
+    max-width: 1500px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-color: black;
+}
+
+.background_color{
+    max-width: 1500px;
+    background: linear-gradient(to right, #000000, #00000049);
+}
+
+.animatione_enter{
+    animation: opacity_enter 10s;
+}
+
+@keyframes opacity_enter {
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+    
+}
+
