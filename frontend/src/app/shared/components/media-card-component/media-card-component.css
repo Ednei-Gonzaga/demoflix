@@ -1,0 +1,14 @@
+.position_image{
+    background-position: center;
+    background-size: cover;
+}
+
+.background_div_avg{
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.267), rgba(0, 0, 0, 0.737), rgb(0, 0, 0));
+}
+
+.style_span{
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 10px;
+    padding: 4px;
+}

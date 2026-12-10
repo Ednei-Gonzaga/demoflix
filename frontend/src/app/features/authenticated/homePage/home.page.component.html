@@ -1,16 +1,17 @@
-<div class="w-full min-h-screen bg-black">
-    <header>
-        <app-menu-component (linkMenuSelected)="fetchMediaSectionsFromHomePage($event)" class="z-90"></app-menu-component>
+<div class="bg-black min-h-screen">
+
+    <header class="pb-15">
+        <app-menu-component (linkMenuSelected)="fetchMediaSectionsFromHomePage($event)"></app-menu-component>
     </header>
 
-    <main class="overflow-hidden ">
-        <div>
+    <main class="flex flex-col pb-10 w-full content-center">
+        <div class="flex justify-center w-full">
             @if(!sectionsService.hasReceivedContent()){
-                <div class="p-5  h-100">
+                <div class="p-5  h-100 w-full">
                     <app-card-loading-component></app-card-loading-component>
                 </div>
             }@else {
-                <app-carousel-populares-component [dataCarouel]="sectionsService.homePageContent().populares" ></app-carousel-populares-component>
+                <app-carousel-populares-component [dataCarouel]="sectionsService.homePageContent().populares" class="w-full"></app-carousel-populares-component>
             }
             
         </div>
@@ -20,5 +21,26 @@
                 <app-carousel-filter-options-component (tmdbGenre)="filterMediaOnHomePage($event)"></app-carousel-filter-options-component>
             }
         </div>
+
+        <div class="flex flex-col gap-16 mt-8 pr-3 min-w-0 max-w-screen h-full min-h-60">
+           @if (sectionsService.hasReceivedContent()) {
+           
+                @for (item of sectionsService.homePageContent().movies; track $index) {
+                    <app-media-section-component [dataCarouselCardMedia]="item" typeSection="movie"></app-media-section-component>
+                }
+
+                @for (item of sectionsService.homePageContent().series; track $index) {
+                    <app-media-section-component [dataCarouselCardMedia]="item" typeSection="tv"></app-media-section-component>
+                }
+        }@else {
+            <app-simple-loading-component titleLoading="Carregando..." class="self-center"></app-simple-loading-component>
+        }
+        </div>
+
+    
     </main>
+
+    <footer class="bg-slate-900/80 border-t border-gray-500/50 p-10 pb-25">
+        <app-footer-component></app-footer-component>
+    </footer>
 </div>

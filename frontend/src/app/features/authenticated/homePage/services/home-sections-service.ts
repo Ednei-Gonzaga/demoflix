@@ -2,7 +2,7 @@ import { EventEmitter, inject, Injectable, signal } from "@angular/core";
 import { HomePageContent } from "../models/home-sections-model";
 import { forkJoin, map, Observable, of, pipe, Subject, switchAll, switchMap, tap } from "rxjs";
 import { HomeContentService } from "./home-content-service";
-import { MOVIE_GENRES, MOVIE_HOME_GENRES, TV_GENRES, TV_HOME_GENRES } from "../../../../../core/tmdb/constants/tmdb-genres-contants";
+import { MEDIA_GENRES_FOR_ID, MOVIE_GENRES, MOVIE_HOME_GENRES, TV_GENRES, TV_HOME_GENRES } from "../../../../../core/tmdb/constants/tmdb-genres-contants";
 import { NAVEGATION_OPTIONS_MENU } from "../../../../../core/menu/constants/menu-links-constants";
 import { MEDIA_FILTER, MOVIE_GENRES_FILTER, TV_GENRES_FILTER } from "../constants/carousel-filter-options";
 
@@ -201,7 +201,7 @@ export class HomeSectionsService{
                     return this.homeContentService.getAllForSpecificGenreToSerie(Number(id), 1).pipe(
                         map(response => {
                             return {
-                                genre: genre,
+                                genre: MEDIA_GENRES_FOR_ID[id],
                                 content: response.results
                             }
                         })
@@ -217,7 +217,7 @@ export class HomeSectionsService{
                     return this.homeContentService.getAllForSpecificGenreToMovie(Number(id), 1).pipe(
                         map(response => {
                             return {
-                                genre: genre,
+                                genre: MEDIA_GENRES_FOR_ID[id],
                                 content: response.results
                             }
                         })

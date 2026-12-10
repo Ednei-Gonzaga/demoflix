@@ -1,5 +1,7 @@
 .background_img{
-    max-width: 1500px;
+    max-width: 2000px;
+    margin-left: auto;
+    margin-right: auto;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -7,7 +9,7 @@
 }
 
 .background_color{
-    max-width: 1500px;
+    max-width: 2000px;
     background: linear-gradient(to right, #000000, #00000049);
 }
 

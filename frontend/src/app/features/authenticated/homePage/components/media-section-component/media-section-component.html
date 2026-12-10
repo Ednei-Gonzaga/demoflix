@@ -1,0 +1,16 @@
+
+<div class="flex flex-col pl-3 max-w-full min-w-0">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-white text-lg font-bold border-l-5 rounded-xs pl-2 border-cyan-300 lg:text-2xl">{{typeSection() == 'tv' ? 'Séries' : 'Filmes'}} de {{dataCarouselCardMedia().genre}}</h1>
+        <app-text-arrow-button-component [dataButton]="dataButtonTextArrow" class="mr-5"></app-text-arrow-button-component>
+    </div>
+
+    <swiper-container class="w-full min-w-0" slides-per-view="auto" space-between="15" navigation="true" >
+            @for (item of dataCarouselCardMedia().content; track $index) {
+            <swiper-slide class="w-auto flex items-center pt-2 pb-2">
+                <app-media-card-component [dataCard]="item"></app-media-card-component>
+            </swiper-slide>
+            }
+    </swiper-container>
+
+</div>

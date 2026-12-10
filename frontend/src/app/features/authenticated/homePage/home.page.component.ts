@@ -10,10 +10,13 @@ import { tap } from 'rxjs';
 import { PageLoadingService } from '../../../shared/components/card.loading.component/service/page.loading.service';
 import { CarouselFilterOptionsComponent } from './components/carousel-filter-options-component/carousel-filter-options-component';
 import { MEDIA_FILTER } from './constants/carousel-filter-options';
+import { MediaSectionComponent } from './components/media-section-component/media-section-component';
+import { SimpleLoadingComponent } from '../../../shared/components/simple-loading-component/simple-loading-component';
+import { FooterComponent } from '../../../shared/components/footer-component/footer-component';
 
 @Component({
   selector: 'app-home-page-component',
-  imports: [MenuComponent, CarouselPopularesComponent, CardLoadingComponent, CarouselFilterOptionsComponent],
+  imports: [MenuComponent, CarouselPopularesComponent, CardLoadingComponent, CarouselFilterOptionsComponent, MediaSectionComponent, SimpleLoadingComponent, FooterComponent],
   templateUrl: './home.page.component.html',
   styleUrl: './home.page.component.css',
 })

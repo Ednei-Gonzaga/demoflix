@@ -1,0 +1,12 @@
+<div class="text-gray-300/80 text-xs sm:text-sm lg:text-lg flex flex-col items-center gap-5 ">
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-300">Demoflix</h1>
+
+    <div class="flex gap-5 text-center w-full justify-center">
+        @for (item of textLinks; track $index) {
+            <p>{{item | titlecase}}</p>
+        }
+    </div>
+
+    <span class="text-center">{{dataCurrent | date:'YYYY'}} Demoflix. Todos os direitos reservados.</span>
+
+</div>
