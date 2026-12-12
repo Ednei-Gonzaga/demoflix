@@ -9,6 +9,16 @@ import { TMDBMediaResume } from '../../../../core/tmdb/models/responses/tmdb-med
   styleUrl: './media-card-component.css',
 })
 export class MediaCardComponent {
-  dataCard = input.required<TMDBMediaResume>();
+  dataCard = input<TMDBMediaResume>({
+  id: 1, 
+  title:"",
+  releaseDate:"",
+  mainGenre: '',
+  voteAverange: 1,
+  imgBackdropPath:"",
+  imgPosterPath:"",
+  typeMedia: '',
+  overview:""
+  });
 
 }

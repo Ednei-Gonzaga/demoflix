@@ -1,0 +1,5 @@
+<div class="flex gap-5 items-center text-gray-300/90 font-bold">
+    <app-arrow-button-component radiusButtun="10px" (emitDirectionButton)="directionButton.emit($event)"></app-arrow-button-component>
+    <p class="background_color p-3 rounded-lg">{{paginationCurrent}}/{{paginationTotal}}</p>
+    <app-arrow-button-component arrowDirection="right" radiusButtun="10px" (emitDirectionButton)="directionButton.emit($event)"></app-arrow-button-component>
+</div>

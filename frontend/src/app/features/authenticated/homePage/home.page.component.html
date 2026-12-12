@@ -22,21 +22,52 @@
             }
         </div>
 
-        <div class="flex flex-col gap-16 mt-8 pr-3 min-w-0 max-w-screen h-full min-h-60">
-           @if (sectionsService.hasReceivedContent()) {
-           
-                @for (item of sectionsService.homePageContent().movies; track $index) {
-                    <app-media-section-component [dataCarouselCardMedia]="item" typeSection="movie"></app-media-section-component>
-                }
 
-                @for (item of sectionsService.homePageContent().series; track $index) {
-                    <app-media-section-component [dataCarouselCardMedia]="item" typeSection="tv"></app-media-section-component>
+
+        <div class="flex flex-col gap-16 mt-8 pr-3 min-w-0 max-w-screen h-full min-h-60">
+            @if (sectionsService.hasReceivedContent()) {
+                
+                
+                @if (sectionsService.filterSelected() == 0 || sectionsService.linkNavegationSelected() == 'home') {
+                    
+                    @for (item of sectionsService.homePageContent().movies; track $index) {
+                        <app-media-section-component [dataCarouselCardMedia]="item" typeSection="movie"></app-media-section-component>
+                    }
+
+                    @for (item of sectionsService.homePageContent().series; track $index) {
+                        <app-media-section-component [dataCarouselCardMedia]="item" typeSection="tv"></app-media-section-component>
+                    }
+
+
+                    
+                }@else {
+
+                    @if(sectionsService.linkNavegationSelected() == 'tv'){
+                        <app-paginated-media-carousel-component [dataMediaCarousel]="sectionsService.homePageContent().series[0].content"></app-paginated-media-carousel-component>   
+                    }
+
+                    @if(sectionsService.linkNavegationSelected() == 'movie'){
+                        <app-paginated-media-carousel-component [dataMediaCarousel]="sectionsService.homePageContent().movies[0].content"></app-paginated-media-carousel-component>
+                    }
+
+                    
                 }
+    
+
         }@else {
             <app-simple-loading-component titleLoading="Carregando..." class="self-center"></app-simple-loading-component>
         }
         </div>
 
+
+
+
+
+
+
+
+
+        
     
     </main>
 

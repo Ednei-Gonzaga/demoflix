@@ -1,0 +1,8 @@
+<div class="flex flex-col items-center pl-5 pr-5">
+    <div class="w-full grid_pesonalization gap-4 ">
+        @for (data of dataMediaCarousel; track $index) {
+            <app-media-card-component [dataCard]="data" ></app-media-card-component>
+        }
+    </div>
+    <app-card-pagination-component></app-card-pagination-component>
+</div>

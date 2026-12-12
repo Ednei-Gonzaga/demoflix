@@ -13,10 +13,11 @@ import { MEDIA_FILTER } from './constants/carousel-filter-options';
 import { MediaSectionComponent } from './components/media-section-component/media-section-component';
 import { SimpleLoadingComponent } from '../../../shared/components/simple-loading-component/simple-loading-component';
 import { FooterComponent } from '../../../shared/components/footer-component/footer-component';
+import { PaginatedMediaCarouselComponent } from '../../../shared/components/paginated-media-carousel-component/paginated-media-carousel-component';
 
 @Component({
   selector: 'app-home-page-component',
-  imports: [MenuComponent, CarouselPopularesComponent, CardLoadingComponent, CarouselFilterOptionsComponent, MediaSectionComponent, SimpleLoadingComponent, FooterComponent],
+  imports: [MenuComponent, CarouselPopularesComponent, CardLoadingComponent, CarouselFilterOptionsComponent, MediaSectionComponent, SimpleLoadingComponent, FooterComponent, PaginatedMediaCarouselComponent],
   templateUrl: './home.page.component.html',
   styleUrl: './home.page.component.css',
 })
@@ -26,6 +27,7 @@ export class HomePageComponent {
   protected sectionsService = inject(HomeSectionsService);
   protected resetCardFilter = signal<boolean>(false);
   private timeOutCardFilter: any = "";
+
 
   fetchMediaSectionsFromHomePage(optionSelected: NAVEGATION_OPTIONS_MENU){
     this.resetCarouselFilter();

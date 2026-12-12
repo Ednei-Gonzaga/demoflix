@@ -7,7 +7,7 @@
 
     <swiper-container class="w-full min-w-0" slides-per-view="auto" space-between="15" navigation="true" >
             @for (item of dataCarouselCardMedia().content; track $index) {
-            <swiper-slide class="w-auto flex items-center pt-2 pb-2">
+            <swiper-slide class="w-auto  items-center pt-2 pb-2">
                 <app-media-card-component [dataCard]="item"></app-media-card-component>
             </swiper-slide>
             }

@@ -9,6 +9,8 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 export class ArrowButtonComponent {
 @Input() arrowDirection: 'left' | 'right' = 'left';
 
+@Input() radiusButtun: string = '100%';
+
 @Output() emitDirectionButton = new EventEmitter< 'left' | 'right'>();
 
 protected emitDiretion(): void {
