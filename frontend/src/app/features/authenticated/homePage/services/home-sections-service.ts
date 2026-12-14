@@ -233,22 +233,22 @@ export class HomeSectionsService{
     }
 
 
-    private seriesBySpecificGenre(genre: TV_GENRES){
-        return forkJoin(this.homeContentService.getAllForSpecificGenreToSerie(genre, 1).pipe(
+    private seriesBySpecificGenre(genre: TV_GENRES,  page: number = 1){
+        return forkJoin(this.homeContentService.getAllForSpecificGenreToSerie(genre, page).pipe(
             map(serie => {
                 return {
-                    genre: genre.toString(),
+                    genre: MEDIA_GENRES_FOR_ID[genre],
                     content: serie.results
                 }
             })
         ))
     }
 
-    private movieBySpecificGenre(genre: MOVIE_GENRES){
-        return forkJoin( this.homeContentService.getAllForSpecificGenreToMovie(genre, 1).pipe(
+    private movieBySpecificGenre(genre: MOVIE_GENRES, page: number = 1){
+        return forkJoin( this.homeContentService.getAllForSpecificGenreToMovie(genre, page).pipe(
             map(movie => {
                 return {
-                    genre: genre.toString(),
+                    genre: MEDIA_GENRES_FOR_ID[genre],
                     content: movie.results
                 }
             })

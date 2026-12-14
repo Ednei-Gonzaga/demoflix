@@ -4,7 +4,7 @@
         <app-menu-component (linkMenuSelected)="fetchMediaSectionsFromHomePage($event)"></app-menu-component>
     </header>
 
-    <main class="flex flex-col pb-10 w-full content-center">
+    <main class="flex flex-col pb-10 w-full content-center items-center">
         <div class="flex justify-center w-full">
             @if(!sectionsService.hasReceivedContent()){
                 <div class="p-5  h-100 w-full">
@@ -24,18 +24,18 @@
 
 
 
-        <div class="flex flex-col gap-16 mt-8 pr-3 min-w-0 max-w-screen h-full min-h-60">
+        <div class="flex flex-col gap-16 mt-8 pr-3 pl-3 md:pr-4 md:pl-4 min-w-0 max-w-screen h-full min-h-60 items-center">
             @if (sectionsService.hasReceivedContent()) {
                 
                 
                 @if (sectionsService.filterSelected() == 0 || sectionsService.linkNavegationSelected() == 'home') {
                     
                     @for (item of sectionsService.homePageContent().movies; track $index) {
-                        <app-media-section-component [dataCarouselCardMedia]="item" typeSection="movie"></app-media-section-component>
+                        <app-media-section-component [dataCarouselCardMedia]="item" typeSection="movie" class="w-full"></app-media-section-component>
                     }
 
                     @for (item of sectionsService.homePageContent().series; track $index) {
-                        <app-media-section-component [dataCarouselCardMedia]="item" typeSection="tv"></app-media-section-component>
+                        <app-media-section-component [dataCarouselCardMedia]="item" typeSection="tv" class="w-full"></app-media-section-component>
                     }
 
 
@@ -43,11 +43,11 @@
                 }@else {
 
                     @if(sectionsService.linkNavegationSelected() == 'tv'){
-                        <app-paginated-media-carousel-component [dataMediaCarousel]="sectionsService.homePageContent().series[0].content"></app-paginated-media-carousel-component>   
+                        <app-paginated-media-carousel-component [dataMediaCarousel]="sectionsService.homePageContent().series[0].content" class="w-full "></app-paginated-media-carousel-component>   
                     }
 
                     @if(sectionsService.linkNavegationSelected() == 'movie'){
-                        <app-paginated-media-carousel-component [dataMediaCarousel]="sectionsService.homePageContent().movies[0].content"></app-paginated-media-carousel-component>
+                        <app-paginated-media-carousel-component [dataMediaCarousel]="sectionsService.homePageContent().movies[0].content" class="w-full "></app-paginated-media-carousel-component>
                     }
 
                     
